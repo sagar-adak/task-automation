@@ -25,6 +25,9 @@ const app = express();
 const PORT = Number(process.env.PORT) || 5000;
 const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
 
+// Trust reverse proxy headers on Render for accurate rate-limiting and HTTPS cookies.
+app.set('trust proxy', 1);
+
 // Security headers & CORS with credentials for HTTP-only session cookies
 app.use(helmet());
 app.use(
@@ -39,6 +42,14 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(verifySameOrigin);
+
+// Public root route for Render deployment verification
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Task Automation Backend is running successfully',
+  });
+});
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
