@@ -47,9 +47,11 @@ export function errorHandler(err, req, res, _next) {
     message = 'Authentication token has expired';
   }
 
+  const isProduction = process.env.NODE_ENV === 'production';
+
   res.status(statusCode).json({
     success: false,
     message,
-    ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
+    ...(!isProduction && process.env.NODE_ENV === 'development' && { stack: err.stack }),
   });
 }
