@@ -7,6 +7,10 @@ const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
  * @param {RequestInit & { body?: any }} [options={}] - Request options.
  * @returns {Promise<any>} Parsed JSON response payload.
  */
+console.log("API Base URL:", API_BASE_URL);
+console.log("API Path:", path);
+console.log("Final API URL:", `${API_BASE_URL}${path}`);
+
 export async function apiRequest(path, options = {}) {
   const { body, headers, ...rest } = options;
 
